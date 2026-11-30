@@ -1,6 +1,11 @@
 name: BACKUP PRO Android
 on:
   workflow_dispatch:
+    inputs:
+      signed_release:
+        description: "Build release APK using existing private signing secrets"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -29,4 +34,47 @@ jobs:
         with:
           name: BACKUP-PRO-test-APK
           path: backup-pro/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+  signed:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.signed_release }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backup-pro/android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build signed APK
+        env:
+          BPRO_KEYSTORE_BASE64: ${{ secrets.BPRO_KEYSTORE_BASE64 }}
+          BPRO_STORE_PASSWORD: ${{ secrets.BPRO_STORE_PASSWORD }}
+          BPRO_KEY_ALIAS: ${{ secrets.BPRO_KEY_ALIAS }}
+          BPRO_KEY_PASSWORD: ${{ secrets.BPRO_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$BPRO_KEYSTORE_BASE64"
+          test -n "$BPRO_STORE_PASSWORD"
+          test -n "$BPRO_KEY_ALIAS"
+          test -n "$BPRO_KEY_PASSWORD"
+          umask 077
+          export BPRO_KEYSTORE="$RUNNER_TEMP/backup-pro-release.jks"
+          trap 'rm -f "$BPRO_KEYSTORE"' EXIT
+          printf '%s' "$BPRO_KEYSTORE_BASE64" | base64 --decode > "$BPRO_KEYSTORE"
+          gradle --no-daemon assembleRelease
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/BACKUP-PRO-0.4.0.apk"
+          sha256sum "$RUNNER_TEMP/BACKUP-PRO-0.4.0.apk" | sed "s|$RUNNER_TEMP/||" > "$RUNNER_TEMP/BACKUP-PRO-0.4.0.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BACKUP-PRO-signed-APK
+          path: |
+            ${{ runner.temp }}/BACKUP-PRO-0.4.0.apk
+            ${{ runner.temp }}/BACKUP-PRO-0.4.0.sha256
           if-no-files-found: error
