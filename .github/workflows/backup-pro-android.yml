@@ -50,15 +50,15 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/backup-badging.txt"
           grep -F "package: name='pl.backuppro.test'" "$RUNNER_TEMP/backup-badging.txt"
           grep -F "launchable-activity: name='pl.backuppro.MainActivity'" "$RUNNER_TEMP/backup-badging.txt"
-          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/BACKUP-PRO-0.5.1-test.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/BACKUP-PRO-0.6.0-test.apk"
           cd "$RUNNER_TEMP"
-          sha256sum BACKUP-PRO-0.5.1-test.apk > BACKUP-PRO-0.5.1-test.sha256
+          sha256sum BACKUP-PRO-0.6.0-test.apk > BACKUP-PRO-0.6.0-test.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: BACKUP-PRO-test-APK
           path: |
-            ${{ runner.temp }}/BACKUP-PRO-0.5.1-test.apk
-            ${{ runner.temp }}/BACKUP-PRO-0.5.1-test.sha256
+            ${{ runner.temp }}/BACKUP-PRO-0.6.0-test.apk
+            ${{ runner.temp }}/BACKUP-PRO-0.6.0-test.sha256
           if-no-files-found: error
   signed:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.signed_release }}
@@ -108,12 +108,12 @@ jobs:
           printf '%s' "$BPRO_KEYSTORE_BASE64" | base64 --decode > "$BPRO_KEYSTORE"
           gradle --no-daemon assembleRelease
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
-          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/BACKUP-PRO-0.5.1.apk"
-          sha256sum "$RUNNER_TEMP/BACKUP-PRO-0.5.1.apk" | sed "s|$RUNNER_TEMP/||" > "$RUNNER_TEMP/BACKUP-PRO-0.5.1.sha256"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/BACKUP-PRO-0.6.0.apk"
+          sha256sum "$RUNNER_TEMP/BACKUP-PRO-0.6.0.apk" | sed "s|$RUNNER_TEMP/||" > "$RUNNER_TEMP/BACKUP-PRO-0.6.0.sha256"
       - uses: actions/upload-artifact@v4
         with:
           name: BACKUP-PRO-signed-APK
           path: |
-            ${{ runner.temp }}/BACKUP-PRO-0.5.1.apk
-            ${{ runner.temp }}/BACKUP-PRO-0.5.1.sha256
+            ${{ runner.temp }}/BACKUP-PRO-0.6.0.apk
+            ${{ runner.temp }}/BACKUP-PRO-0.6.0.sha256
           if-no-files-found: error
