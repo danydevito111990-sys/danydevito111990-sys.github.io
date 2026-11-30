@@ -1,4 +1,4 @@
 {
-  "version": "0.3",
-  "notes": "Aktualizacje z ustawień, stała tożsamość PWA i zapis offline."
+  "version": "0.4",
+  "notes": "Automatyczne wykrywanie aktualizacji, powiadomienie na pulpicie, instalacja PWA z ustawień."
 }
