@@ -1,0 +1,2 @@
+# BACKUP PRO 0.2 test
+No INTERNET permission. Scans only after explicit action and Android consent. Android may deny SMS/call logs. Test build only; no restore or access to private app data, passwords, MMS. Do not rely on as sole backup. Archive BPRO1 (5 bytes) + 16 byte salt + 12 byte nonce + AES-256-GCM ciphertext and 16-byte tag; header is AAD; PBKDF2-HMAC-SHA256 600000 iterations; plaintext ZIP. Gradle 8.9, JDK17, SDK35. Debug signing only.
