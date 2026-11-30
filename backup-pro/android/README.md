@@ -1,2 +1,18 @@
-# BACKUP PRO 0.2 test
-No INTERNET permission. Scans only after explicit action and Android consent. Android may deny SMS/call logs. Test build only; no restore or access to private app data, passwords, MMS. Do not rely on as sole backup. Archive BPRO1 (5 bytes) + 16 byte salt + 12 byte nonce + AES-256-GCM ciphertext and 16-byte tag; header is AAD; PBKDF2-HMAC-SHA256 600000 iterations; plaintext ZIP. Gradle 8.9, JDK17, SDK35. Debug signing only.
+# BACKUP PRO 0.4.0 TEST
+
+Natywny Android, Java, Gradle 8.9, JDK 17, SDK 35. Aplikacja nie deklaruje INTERNET. Kod testowy, bez potwierdzonej kompilacji i testów na urządzeniu.
+
+## Funkcje
+- Eksport pakietów APK, kontaktów, dostępnych SMS i połączeń, mediów, ręcznie wybranych dokumentów.
+- Archiwum BPRO1: 5 bajtów ASCII, 16 bajtów soli, 12 bajtów nonce, AES-256-GCM z 16-bajtowym tagiem; nagłówek jako AAD, PBKDF2-HMAC-SHA256 600000 iteracji, plaintext ZIP.
+- Weryfikacja i eksport ZIP na Androidzie do 24 MB zaszyfrowanego archiwum. Większe kopie odszyfruj na komputerze.
+- Instalacja odzyskanych APK: wybierz wszystkie pliki z jednego katalogu pakietu po rozpakowaniu zweryfikowanego ZIP; Android wymaga potwierdzenia. Kompatybilność splitów zależy od urządzenia.
+- Brak automatycznego importu prywatnych danych aplikacji, haseł, MMS i historii połączeń. Nie używaj jako jedynej kopii.
+
+## Kompilacja
+GitHub Actions > BACKUP PRO Android > Run workflow > main. Domyślna kompilacja tworzy debug APK w Artifacts. Nie zakładaj, że klucz debug jest stały na różnych runnerach.
+
+## Stałe podpisywanie wydania
+Wygeneruj prywatny klucz Android Studio (Generate Signed Bundle / APK) lub użyj istniejącego klucza przeznaczonego dla pl.backuppro. Zachowaj zaszyfrowaną kopię klucza i hasła offline. Nie wysyłaj ich do czatu ani repozytorium.
+W Settings > Secrets and variables > Actions skonfiguruj BPRO_KEYSTORE_BASE64 (zawartość keystore w Base64), BPRO_STORE_PASSWORD, BPRO_KEY_ALIAS, BPRO_KEY_PASSWORD. Base64 nie jest szyfrowaniem: traktuj jako sekret. Repozytorium jest publiczne, nigdy nie zapisuj klucza w commitach.
+Uruchom workflow z signed_release=true. Artefakt BACKUP-PRO-signed-APK zawiera podpisany APK i SHA-256. Instalacja aktualizacji wymaga tej samej tożsamości pakietu i klucza oraz odpowiedniego versionCode. Nie usuwaj istniejącej aplikacji w celu obejścia konfliktu podpisów bez zabezpieczenia danych.
