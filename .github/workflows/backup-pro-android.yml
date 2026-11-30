@@ -30,10 +30,18 @@ jobs:
           gradle-version: '8.9'
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: gradle --no-daemon assembleDebug
+      - name: Verify debug APK
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/BACKUP-PRO-0.5.0-test.apk"
+          cd "$RUNNER_TEMP"
+          sha256sum BACKUP-PRO-0.5.0-test.apk > BACKUP-PRO-0.5.0-test.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: BACKUP-PRO-test-APK
-          path: backup-pro/android/app/build/outputs/apk/debug/*.apk
+          path: |
+            ${{ runner.temp }}/BACKUP-PRO-0.5.0-test.apk
+            ${{ runner.temp }}/BACKUP-PRO-0.5.0-test.sha256
           if-no-files-found: error
   signed:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.signed_release }}
@@ -69,12 +77,12 @@ jobs:
           printf '%s' "$BPRO_KEYSTORE_BASE64" | base64 --decode > "$BPRO_KEYSTORE"
           gradle --no-daemon assembleRelease
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
-          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/BACKUP-PRO-0.4.0.apk"
-          sha256sum "$RUNNER_TEMP/BACKUP-PRO-0.4.0.apk" | sed "s|$RUNNER_TEMP/||" > "$RUNNER_TEMP/BACKUP-PRO-0.4.0.sha256"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/BACKUP-PRO-0.5.0.apk"
+          sha256sum "$RUNNER_TEMP/BACKUP-PRO-0.5.0.apk" | sed "s|$RUNNER_TEMP/||" > "$RUNNER_TEMP/BACKUP-PRO-0.5.0.sha256"
       - uses: actions/upload-artifact@v4
         with:
           name: BACKUP-PRO-signed-APK
           path: |
-            ${{ runner.temp }}/BACKUP-PRO-0.4.0.apk
-            ${{ runner.temp }}/BACKUP-PRO-0.4.0.sha256
+            ${{ runner.temp }}/BACKUP-PRO-0.5.0.apk
+            ${{ runner.temp }}/BACKUP-PRO-0.5.0.sha256
           if-no-files-found: error
