@@ -1,0 +1,26 @@
+{
+  "id": "/alex-one/",
+  "name": "ALEX ONE",
+  "short_name": "ALEX ONE",
+  "description": "Twoje centrum dowodzenia",
+  "start_url": "/alex-one/",
+  "scope": "/alex-one/",
+  "display": "standalone",
+  "background_color": "#071321",
+  "theme_color": "#071526",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
