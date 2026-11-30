@@ -1,4 +1,18 @@
 plugins { id 'com.android.application' version '8.7.3' }
-android { namespace 'pl.backuppro'; compileSdk 35
-defaultConfig { applicationId 'pl.backuppro'; minSdk 26; targetSdk 35; versionCode 3; versionName '0.3.0' }
+def releaseStore = System.getenv('BPRO_KEYSTORE')
+def signReady = releaseStore && System.getenv('BPRO_STORE_PASSWORD') && System.getenv('BPRO_KEY_ALIAS') && System.getenv('BPRO_KEY_PASSWORD')
+android {
+ if (signReady) {
+  signingConfigs {
+   release {
+    storeFile file(releaseStore)
+    storePassword System.getenv('BPRO_STORE_PASSWORD')
+    keyAlias System.getenv('BPRO_KEY_ALIAS')
+    keyPassword System.getenv('BPRO_KEY_PASSWORD')
+   }
+  }
+  buildTypes { release { signingConfig signingConfigs.release } }
+ }
+ namespace 'pl.backuppro'; compileSdk 35
+defaultConfig { applicationId 'pl.backuppro'; minSdk 26; targetSdk 35; versionCode 4; versionName '0.4.0' }
 compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 } }
