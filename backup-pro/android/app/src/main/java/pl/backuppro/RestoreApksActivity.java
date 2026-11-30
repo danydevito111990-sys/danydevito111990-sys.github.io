@@ -13,7 +13,7 @@ import java.io.*;
 
 public class RestoreApksActivity extends Activity {
  static final int PICK=71, ALLOW=72;
- final String callbackAction="pl.backuppro.INSTALL_RESULT";
+ final String callbackAction="pl.backuppro.INSTALL_RESULT."+UUID.randomUUID();
  final ArrayList<Uri> files=new ArrayList<>();
  TextView status, listing; Button pick, install, confirm; Intent pendingConfirmation; boolean busy=false;
  BroadcastReceiver receiver=new BroadcastReceiver(){
