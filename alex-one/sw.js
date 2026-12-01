@@ -1,4 +1,4 @@
-const CACHE='alex-one-shell-0.8';
+const CACHE='alex-one-shell-0.9';
 const ROOT=new URL('./',self.location.href).href;
 const SHELL=new URL('index.html',ROOT).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll([SHELL,new URL('alex-portrait.webp',ROOT).href,new URL('manifest.webmanifest',ROOT).href,new URL('icon.svg',ROOT).href,new URL('icon-maskable.svg',ROOT).href]);})()));
