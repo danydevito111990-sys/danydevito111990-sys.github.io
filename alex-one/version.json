@@ -1,4 +1,4 @@
 {
-  "version": "0.9.7",
-  "notes": "Wszystkie poprawki 0.9.6 oraz portret Alex 320×403 z oryginalnego zdjęcia, lepsza ostrość i kadrowanie, dopracowane odczytywanie godzin."
+  "version": "0.9.8",
+  "notes": "Kolorowe oznaczenia grafiku i legenda w kalendarzu. Zakupy: opis opcjonalny przy wybranej kategorii, rozpoznawanie kategorii i kwoty głosem."
 }
