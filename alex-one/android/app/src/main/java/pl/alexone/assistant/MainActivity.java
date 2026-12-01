@@ -20,7 +20,7 @@ public class MainActivity extends Activity {
  private WebView web;
  private SpeechRecognizer recognizer;
  private TextToSpeech tts;
- private boolean ttsReady=false,active=false;
+ private boolean ttsReady=false,active=false; private String pendingSpeech=null;
  private int session=0, serial=0;
  private final Handler h=new Handler(Looper.getMainLooper());
  private ValueCallback<Uri[]> chooser;
@@ -29,19 +29,21 @@ public class MainActivity extends Activity {
  @Override public void onCreate(Bundle b){
   super.onCreate(b);
   getWindow().setStatusBarColor(0xff071526);getWindow().setNavigationBarColor(0xff071526);
-  web=new WebView(this);setContentView(web);
+  web=new WebView(this);
+  android.widget.FrameLayout root=new android.widget.FrameLayout(this);root.setBackgroundColor(0xff071526);root.addView(web,new android.widget.FrameLayout.LayoutParams(-1,-1));setContentView(root);
+  if(android.os.Build.VERSION.SDK_INT>=30){getWindow().setDecorFitsSystemWindows(false);root.setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars()|android.view.WindowInsets.Type.displayCutout());android.graphics.Insets ime=insets.getInsets(android.view.WindowInsets.Type.ime());v.setPadding(bars.left,bars.top,bars.right,Math.max(bars.bottom,ime.bottom));return insets;});root.requestApplyInsets();}
   WebSettings w=web.getSettings();w.setJavaScriptEnabled(true);w.setDomStorageEnabled(true);w.setAllowFileAccess(false);w.setAllowContentAccess(true);w.setAllowFileAccessFromFileURLs(false);w.setAllowUniversalAccessFromFileURLs(false);w.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   web.addJavascriptInterface(new Bridge(),"AlexNative");
   web.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){String url=r.getUrl().toString();return !url.equals("file:///android_asset/index.html");}});
   web.setWebChromeClient(new WebChromeClient(){@Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> c,FileChooserParams p){if(chooser!=null)chooser.onReceiveValue(null);chooser=c;try{startActivityForResult(p.createIntent(),82);return true;}catch(Exception e){chooser=null;c.onReceiveValue(null);return true;}}});
-  tts=new TextToSpeech(this,status->{if(status==TextToSpeech.SUCCESS){ttsReady=tts.setLanguage(new Locale("pl","PL"))>=0;}});
+  tts=new TextToSpeech(this,status->{if(status==TextToSpeech.SUCCESS){ttsReady=tts.setLanguage(new Locale("pl","PL"))>=0;if(ttsReady&&pendingSpeech!=null){tts.speak(pendingSpeech,TextToSpeech.QUEUE_FLUSH,null,"alex");pendingSpeech=null;}}});
   web.loadUrl("file:///android_asset/index.html");
  }
  private void js(String s){if(web!=null)web.evaluateJavascript(s,null);}
  private void emit(int sid,String type,String value){js("window.__alexNativeSpeech && window.__alexNativeSpeech("+sid+","+JSONObject.quote(type)+","+JSONObject.quote(value)+")");}
  private void end(int sid){if(sid!=session||!active)return;active=false;emit(sid,"end","");}
  private void destroyRecognizer(){if(recognizer!=null){recognizer.destroy();recognizer=null;}}
- private void startSpeech(int sid){if(active){emit(sid,"error","busy");emit(sid,"end","");return;}session=sid;active=true;int token=++serial;
+ private void startSpeech(int sid){pendingSpeech=null;if(tts!=null)tts.stop();if(active){emit(sid,"error","busy");emit(sid,"end","");return;}session=sid;active=true;int token=++serial;
   if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},81);return;}begin(sid,token);}
  private void begin(int sid,int token){
   if(!active||sid!=session||token!=serial)return;
@@ -61,7 +63,7 @@ public class MainActivity extends Activity {
   @JavascriptInterface public void start(int sid){runOnUiThread(()->startSpeech(sid));}
   @JavascriptInterface public void stop(int sid){runOnUiThread(()->{if(!active||sid!=session)return;if(recognizer!=null)try{recognizer.stopListening();}catch(Exception ignored){}h.postDelayed(()->{if(active&&session==sid){if(recognizer!=null)recognizer.cancel();end(sid);}},2500);});}
   @JavascriptInterface public void abort(int sid){runOnUiThread(()->{if(active&&session==sid){active=false;++serial;if(recognizer!=null)recognizer.cancel();emit(sid,"end","");}});}
-  @JavascriptInterface public void speak(String text){runOnUiThread(()->{if(ttsReady)tts.speak(text,TextToSpeech.QUEUE_FLUSH,null,"alex");else Toast.makeText(MainActivity.this,"Brak polskiego głosu systemowego",Toast.LENGTH_SHORT).show();});}
+  @JavascriptInterface public void speak(String text){runOnUiThread(()->{if(ttsReady)tts.speak(text,TextToSpeech.QUEUE_FLUSH,null,"alex");else{pendingSpeech=text;Toast.makeText(MainActivity.this,"Oczekiwanie na polski głos systemowy",Toast.LENGTH_SHORT).show();}});}
   @JavascriptInterface public void download(){runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(DOWNLOAD)));}catch(Exception ignored){}});}
   @JavascriptInterface public void exportJson(String data){runOnUiThread(()->{exportData=data;Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.setType("application/json");i.addCategory(Intent.CATEGORY_OPENABLE);i.putExtra(Intent.EXTRA_TITLE,"alex-one-kopia.json");startActivityForResult(i,83);});}
  }

@@ -19,3 +19,10 @@ html=html.replace("Aplikacja sprawdza nowe wydania również przy uruchomieniu."
 out=Path(__file__).resolve().parent/'app/src/main/assets/index.html'
 out.parent.mkdir(parents=True,exist_ok=True)
 out.write_text(html,encoding='utf-8')
+
+from shutil import copyfile
+copyfile(src.parent/'alex-portrait.webp',out.parent/'alex-portrait.webp')
+# Embed portrait into native HTML so the asset is available even with file access disabled.
+import base64
+html=html.replace("url('./alex-portrait.webp')",'url(data:image/webp;base64,'+base64.b64encode((src.parent/'alex-portrait.webp').read_bytes()).decode()+')')
+out.write_text(html,encoding='utf-8')
