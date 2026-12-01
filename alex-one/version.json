@@ -1,4 +1,4 @@
 {
-  "version": "0.9.1",
-  "notes": "Import i eksport kalendarza w Ustawieniach > Dane i kopie. Import grafiku Kalendarza Zmian PRO oraz kopii kalendarza ALEX ONE."
+  "version": "0.9.2",
+  "notes": "Polskie nazwy szkolenia i dodatkowej pracy oraz automatyczna korekta już zaimportowanych wpisów."
 }
