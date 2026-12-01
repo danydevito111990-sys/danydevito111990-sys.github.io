@@ -1,4 +1,4 @@
 {
-  "version": "0.9.2",
-  "notes": "Polskie nazwy szkolenia i dodatkowej pracy oraz automatyczna korekta już zaimportowanych wpisów."
+  "version": "0.9.3",
+  "notes": "Zdjęcia pojazdów, tankowanie z kwoty i ceny, zapisywanie tankowań przez polecenia głosowe i tekstowe."
 }
