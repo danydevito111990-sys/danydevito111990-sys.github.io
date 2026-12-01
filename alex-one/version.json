@@ -1,4 +1,4 @@
 {
-  "version": "0.9",
-  "notes": "Import grafiku Kalendarza Zmian PRO, garaż i tankowania, koszty paliwa, wybór głosu, dolne menu i kadr portretu."
+  "version": "0.9.1",
+  "notes": "Import i eksport kalendarza w Ustawieniach > Dane i kopie. Import grafiku Kalendarza Zmian PRO oraz kopii kalendarza ALEX ONE."
 }
