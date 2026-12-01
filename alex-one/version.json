@@ -1,4 +1,4 @@
 {
-  "version": "0.9.8",
-  "notes": "Kolorowe oznaczenia grafiku i legenda w kalendarzu. Zakupy: opis opcjonalny przy wybranej kategorii, rozpoznawanie kategorii i kwoty głosem."
+  "version": "0.9.9",
+  "notes": "Finanse: przychody, wydatki, bilans okresu, automatyczny rejestr zakupów i paliwa, opłaty, wybór miesiąca, roku lub własnego zakresu, komendy głosowe."
 }
