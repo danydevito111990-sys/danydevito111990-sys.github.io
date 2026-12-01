@@ -1,4 +1,4 @@
 {
-  "version": "0.9.9",
-  "notes": "Finanse: przychody, wydatki, bilans okresu, automatyczny rejestr zakupów i paliwa, opłaty, wybór miesiąca, roku lub własnego zakresu, komendy głosowe."
+  "version": "0.9.10",
+  "notes": "Własny portret Alex w ustawieniach, zapis offline w wysokiej jakości, poprawione kadrowanie."
 }
