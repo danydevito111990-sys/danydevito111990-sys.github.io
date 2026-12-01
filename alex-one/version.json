@@ -1,4 +1,4 @@
 {
-  "version": "0.9.11",
-  "notes": "Odczyt portretu i zdjęć pojazdów przez kilka metod, dodatkowy wybór pliku JPG/PNG. Plan dnia bez zakupów i zaksięgowanych wydatków, z zachowaniem przypomnień i planowanych opłat."
+  "version": "0.9.12",
+  "notes": "Pełnoekranowy plan wybranego dnia z portretem Alex, odczytem głosowym, grafikiem pracy, wydarzeniami, dodawaniem wpisów i przełączaniem dni."
 }
