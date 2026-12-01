@@ -1,4 +1,4 @@
 {
-  "version": "0.9.5",
-  "notes": "Portret Alex osadzony bezpośrednio w HTML, niezależnie od pobierania zdjęć i pamięci podręcznej."
+  "version": "0.9.6",
+  "notes": "Wspólny kalendarz zadań, zdrowia i terminów, poprawka dat istniejących wpisów, zakupy z kategorią i kosztem, powrót na pulpit."
 }
