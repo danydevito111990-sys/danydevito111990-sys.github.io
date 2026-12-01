@@ -1,0 +1,73 @@
+name: Build ALEX ONE signed APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'alex-one/android/**'
+      - '.github/workflows/alex-one-android.yml'
+permissions:
+  contents: write
+concurrency:
+  group: alex-one-android-release
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Prepare offline interface
+        run: |
+          python3 alex-one/android/prepare-assets.py
+          node <<'NODE'
+          const fs=require('node:fs'),vm=require('node:vm');
+          const html=fs.readFileSync('alex-one/android/app/src/main/assets/index.html','utf8');
+          for(const [,s] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(s);
+          NODE
+      - name: Build with existing permanent developer signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.PORTFEL_KEYSTORE_B64 }}
+          ALEX_STORE_PASSWORD: ${{ secrets.PORTFEL_KEYSTORE_PASSWORD }}
+          ALEX_KEY_ALIAS: ${{ secrets.PORTFEL_KEY_ALIAS }}
+          ALEX_KEY_PASSWORD: ${{ secrets.PORTFEL_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_B64" && test -n "$ALEX_STORE_PASSWORD" && test -n "$ALEX_KEY_ALIAS" && test -n "$ALEX_KEY_PASSWORD" || { echo "::error::Existing developer signing secrets are unavailable. No APK published."; exit 1; }
+          sdk="$ANDROID_HOME"
+          test -f "$sdk/platforms/android-35/android.jar" || "$sdk/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35"
+          test -x "$sdk/build-tools/35.0.0/apksigner" || "$sdk/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"
+          umask 077
+          export ALEX_SIGNING_FILE="$RUNNER_TEMP/alex-release.jks"
+          trap 'rm -f "$ALEX_SIGNING_FILE"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$ALEX_SIGNING_FILE"
+          cd alex-one/android
+          gradle --no-daemon :app:assembleRelease
+          "$sdk/build-tools/35.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
+          "$sdk/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/release/app-release.apk | grep -F "package: name='pl.alexone.assistant'"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/ALEX_ONE.apk"
+          cd "$RUNNER_TEMP"
+          sha256sum ALEX_ONE.apk > ALEX_ONE.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ALEX-ONE-signed-APK
+          path: |
+            ${{ runner.temp }}/ALEX_ONE.apk
+            ${{ runner.temp }}/ALEX_ONE.apk.sha256
+          if-no-files-found: error
+      - name: Publish stable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view alex-one-latest --json id --jq .id >/dev/null 2>&1; then
+            gh release create alex-one-latest --title "ALEX ONE - instalator Android" --notes "Czysty instalator, dane lokalne. Nie odinstalowuj przed aktualizacją." --target "$GITHUB_SHA" --latest=false
+          fi
+          gh release upload alex-one-latest "$RUNNER_TEMP/ALEX_ONE.apk" "$RUNNER_TEMP/ALEX_ONE.apk.sha256" --clobber
+          gh release view alex-one-latest --json assets --jq '.assets[].name' | grep -Fx ALEX_ONE.apk
