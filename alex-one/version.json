@@ -1,4 +1,4 @@
 {
-  "version": "0.9.3",
-  "notes": "Zdjęcia pojazdów, tankowanie z kwoty i ceny, zapisywanie tankowań przez polecenia głosowe i tekstowe."
+  "version": "0.9.4",
+  "notes": "Nowy portret Alex z przesłanego zdjęcia, kompaktowy dolny pasek, poprawione dodawanie zdjęć pojazdów bezpośrednio na karcie z automatycznym zapisem."
 }
