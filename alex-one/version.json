@@ -1,4 +1,4 @@
 {
-  "version": "0.9.10",
-  "notes": "Własny portret Alex w ustawieniach, zapis offline w wysokiej jakości, poprawione kadrowanie."
+  "version": "0.9.11",
+  "notes": "Odczyt portretu i zdjęć pojazdów przez kilka metod, dodatkowy wybór pliku JPG/PNG. Plan dnia bez zakupów i zaksięgowanych wydatków, z zachowaniem przypomnień i planowanych opłat."
 }
