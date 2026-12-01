@@ -1,4 +1,4 @@
 {
-  "version": "0.9.4",
-  "notes": "Nowy portret Alex z przesłanego zdjęcia, kompaktowy dolny pasek, poprawione dodawanie zdjęć pojazdów bezpośrednio na karcie z automatycznym zapisem."
+  "version": "0.9.5",
+  "notes": "Portret Alex osadzony bezpośrednio w HTML, niezależnie od pobierania zdjęć i pamięci podręcznej."
 }
