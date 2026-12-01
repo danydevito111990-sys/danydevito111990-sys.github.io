@@ -1,4 +1,4 @@
 {
-  "version": "0.9.12",
-  "notes": "Pełnoekranowy plan wybranego dnia z portretem Alex, odczytem głosowym, grafikiem pracy, wydarzeniami, dodawaniem wpisów i przełączaniem dni."
+  "version": "0.9.13",
+  "notes": "Wspólny kalendarz dla wszystkich terminów: Dom, Garaż, Dokumenty, Notatki, Zadania, Zdrowie, Alerty. Automatyczna korekta dat starych wpisów, formularze dat i godzin, bez zaksięgowanych transakcji."
 }
