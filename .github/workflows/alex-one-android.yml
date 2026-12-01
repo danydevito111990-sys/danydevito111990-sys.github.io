@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'alex-one/android/**'
+      - 'alex-one/index.html'
+      - 'alex-one/alex-portrait.webp'
+      - 'alex-one/version.json'
       - '.github/workflows/alex-one-android.yml'
 permissions:
   contents: write
@@ -49,6 +52,7 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 -d > "$ALEX_SIGNING_FILE"
           cd alex-one/android
           gradle --no-daemon :app:assembleRelease
+          java SignUi.java app/src/main/assets/index.html "$RUNNER_TEMP/ALEX_UI.json" 7
           "$sdk/build-tools/35.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
           "$sdk/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/release/app-release.apk | grep -F "package: name='pl.alexone.assistant'"
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/ALEX_ONE.apk"
@@ -60,6 +64,7 @@ jobs:
           path: |
             ${{ runner.temp }}/ALEX_ONE.apk
             ${{ runner.temp }}/ALEX_ONE.apk.sha256
+            ${{ runner.temp }}/ALEX_UI.json
           if-no-files-found: error
       - name: Publish stable installer
         env:
@@ -69,5 +74,5 @@ jobs:
           if ! gh release view alex-one-latest --json id --jq .id >/dev/null 2>&1; then
             gh release create alex-one-latest --title "ALEX ONE - instalator Android" --notes "Czysty instalator, dane lokalne. Nie odinstalowuj przed aktualizacją." --target "$GITHUB_SHA" --latest=false
           fi
-          gh release upload alex-one-latest "$RUNNER_TEMP/ALEX_ONE.apk" "$RUNNER_TEMP/ALEX_ONE.apk.sha256" --clobber
+          gh release upload alex-one-latest "$RUNNER_TEMP/ALEX_ONE.apk" "$RUNNER_TEMP/ALEX_ONE.apk.sha256" "$RUNNER_TEMP/ALEX_UI.json" --clobber
           gh release view alex-one-latest --json assets --jq '.assets[].name' | grep -Fx ALEX_ONE.apk
