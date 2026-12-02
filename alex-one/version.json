@@ -1,4 +1,4 @@
 {
-  "version": "0.9.13",
-  "notes": "Wspólny kalendarz dla wszystkich terminów: Dom, Garaż, Dokumenty, Notatki, Zadania, Zdrowie, Alerty. Automatyczna korekta dat starych wpisów, formularze dat i godzin, bez zaksięgowanych transakcji."
+  "version": "0.9.14",
+  "notes": "Dyktowane zakupy do wykonania trafiają do zadań i kalendarza; zakupy z kwotą do zakupów i finansów. Rozpoznawanie poleceń w notatkach, przetwarzanie starszych notatek, poprawa kończenia transkrypcji."
 }
