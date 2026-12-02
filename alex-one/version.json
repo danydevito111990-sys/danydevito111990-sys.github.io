@@ -1,4 +1,4 @@
 {
-  "version": "0.9.16",
-  "notes": "Dwa profile Alex: asystentka i asystent, oddzielne portrety oraz głosy, jeden wybór zdjęcia, męskie odpowiedzi. Wspólna baza danych."
+  "version": "0.9.17",
+  "notes": "Opcjonalna prywatna synchronizacja telefon–Windows, parowanie kodem, AES-256-GCM, automatyczne scalanie rekordów i kontrola konfliktów. Wymaga uruchomienia osobnego endpointu PHP."
 }
