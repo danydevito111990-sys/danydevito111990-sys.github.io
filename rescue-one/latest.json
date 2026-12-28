@@ -1,7 +1,7 @@
 {
-  "code": 3,
-  "version": "0.2.1",
-  "size": 33321,
-  "sha256": "932aaee82998c369711290850e71218edc24672cac073c49e5962fcc95102504",
-  "notes": "Aktualizacje przez aplikację bez ręcznego wybierania plików."
+  "code": 4,
+  "version": "0.3.0",
+  "size": 41574,
+  "sha256": "421f78f6877b208a853a2fffd304399f382b5d07c04f8573b68806239f7df8cc",
+  "notes": "Karty KPP, wyszukiwarka ADR, testy, symulacje, kalkulatory i ewidencja ćwiczeń. Treści offline."
 }
